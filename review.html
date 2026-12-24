@@ -179,8 +179,12 @@ const empty=t=>{$("list").innerHTML='<p class="empty">'+t+'</p>'};
   if(c){
     const k=(n,t)=>`<div><b>${n}</b><span>${t}</span></div>`;
     $("cijfers-body").innerHTML=`<div class="kpi">${k(c.spelers7,"spelers afgelopen 7 dagen")}${k(c.terugkerend7,"kwamen terug (2+ dagen)")}${k(c.accounts,"accounts")}${k(c.metLogin,"met e-mail of Google")}${k(c.herinneringen,"toestellen met herinnering")}</div>
-      <table class="dagen"><thead><tr><th>Dag</th><th>Spelers</th><th>Rondes</th><th>Paspoort</th><th>Tijdlijn</th><th>Landgenoten</th></tr></thead><tbody>
-      ${c.perDag.map(d=>`<tr><td>${d.dag}</td><td>${d.spelers}</td><td>${d.rondes}</td><td>${d.paspoort}</td><td>${d.tijdlijn}</td><td>${d.landgenoten}</td></tr>`).join("")}</tbody></table>`;
+      <table class="dagen"><thead><tr><th>Dag</th><th>Spelers</th><th>Rondes</th><th>Paspoort</th><th>Tijdlijn</th><th>Landgenoten</th><th>Elftal</th><th>Pouleronde</th></tr></thead><tbody>
+      ${c.perDag.map(d=>`<tr><td>${d.dag}</td><td>${d.spelers}</td><td>${d.rondes}</td><td>${d.paspoort}</td><td>${d.tijdlijn}</td><td>${d.landgenoten}</td><td>${d.elftal??0}</td><td>${d.pouleronde??0}</td></tr>`).join("")}</tbody></table>
+      <h3 style="margin-top:22px">Verdacht snelle rondes (laatste 30 dagen)</h3>
+      <p class="sub">Tellen niet mee in poules en het algemene klassement. De speler merkt hier niets van.</p>
+      ${(c.verdacht||[]).length?`<table class="dagen"><thead><tr><th>Speler</th><th>Spelmodus</th><th>Dag</th><th>Niveau</th><th>Punten</th><th>Vragen</th></tr></thead><tbody>
+      ${c.verdacht.map(v=>`<tr><td>${esc(v.speler)}</td><td>${esc(({passport:"Paspoort",timeline:"Tijdlijn",countrymen:"Landgenoten",lineup:"Elftal",league:"Pouleronde"})[v.game]||v.game)}</td><td>${v.dag}</td><td>${v.niveau}</td><td>${v.punten}</td><td>${v.vragen}</td></tr>`).join("")}</tbody></table>`:`<p class="sub">Geen.</p>`}`;
     $("cijfers").hidden=false;
   }
 })();
