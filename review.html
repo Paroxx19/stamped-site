@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamped spelerscontrole</title>
+<meta name="claude:search" content="Controlepagina voor de spelersdatabase van de voetbalquiz Stamped. Per speler staan de clubs met jaartallen en huurperiodes, nationaliteit, positie en niveau; je keurt elke speler goed of af, past het niveau aan en schrijft een opmerking. Filters op niveau en aandachtspunten, voortgang bovenaan en een knop om de controle te kopiëren.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ed,#0e1a2b);--card:light-dark(#fff,#18283f);--ink:light-dark(#0e1a2b,#f1ece6);--muted:light-dark(#5f6670,#a9b3c1);--line:light-dark(#e0d8cd,#2a3b55);--navy:#0e1a2b;--sand:#e6dfd6;--ok:#1f8a4c;--bad:#c2372d;--warn:light-dark(#9a5a00,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+header{background:var(--navy);color:#fff;padding:18px max(4vw,16px)}
+header .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,4vw,42px)}
+header p{margin:4px 0 0;opacity:.8;font-size:14px;max-width:60ch}
+.prog{display:flex;gap:18px}.prog div{text-align:right}.prog b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--sand)}.prog span{font-size:13px;opacity:.8}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;margin-top:12px;overflow:hidden;max-width:1100px;margin-inline:auto}
+.bar i{display:block;height:100%;background:var(--sand);width:0}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.tools .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea,button{font:inherit;font-size:16px}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+input[type=search]{flex:1 1 200px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;font-weight:600}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] button.pri,:root:not([data-theme=light]) button.pri{background:light-dark(var(--navy),var(--sand));color:light-dark(#fff,var(--navy))}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4b7bd1;outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:16px max(4vw,16px) 60px;display:grid;gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+.p.ok{border-left-color:var(--ok)}.p.bad{border-left-color:var(--bad)}
+@media(max-width:640px){.p{grid-template-columns:minmax(0,1fr)}}
+.p h2{font-size:24px}
+.meta{color:var(--muted);font-size:14px}
+.meta a{color:inherit}
+.clubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:0;list-style:none}
+.clubs li{border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+.clubs li small{color:var(--muted)}
+.clubs li.loan{border-style:dashed}
+.clubs li.loan::after{content:" huur";font-size:12px;font-weight:700;color:var(--warn)}
+.prop{margin:8px 0 0;font-size:14px;background:#fff6e0;border-radius:8px;padding:8px 10px}
+.flags{margin:8px 0 0;padding-left:18px;color:var(--warn);font-size:14px}
+.act{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:190px}
+.act .row{display:flex;gap:6px}.act .row button{flex:1}
+.act button.on.y{background:var(--ok);color:#fff;border-color:var(--ok)}
+.act button.on.n{background:var(--bad);color:#fff;border-color:var(--bad)}
+textarea{grid-column:1/-1;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.auto{color:var(--ok);font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:40px}
+.msg{font-size:14px;color:var(--muted)}
+.cijfers{background:#f4efe8;border-bottom:1px solid #ddd3c5}
+.cijfers .in{padding:16px 0}
+.cijfers h2{margin:0 0 10px;font-size:20px}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.kpi div{background:#fff;border:1.5px solid #ddd3c5;border-radius:12px;padding:10px 14px;min-width:120px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:12px;color:#5f6670}
+.dagen{border-collapse:collapse;font-size:13px;width:100%;max-width:640px}
+.dagen th,.dagen td{text-align:right;padding:4px 8px;border-bottom:1px solid #ddd3c5}
+.dagen th:first-child,.dagen td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div><h1>Spelerscontrole</h1><p>Spelers waarbij Wikipedia en Wikidata hetzelfde zeggen, zijn automatisch goedgekeurd. Jij hoeft alleen de rest te bekijken. Je keuzes worden in deze browser bewaard.</p></div>
+    <div class="prog"><div><b id="n-ok">0</b><span>goed</span></div><div><b id="n-bad">0</b><span>fout</span></div><div><b id="n-open">0</b><span>open</span></div></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<section class="cijfers" id="cijfers" hidden><div class="in"><h2>Cijfers</h2><div id="cijfers-body"></div></div></section>
+<div class="tools"><div class="in">
+  <input type="search" id="q" placeholder="Zoek speler of club…" aria-label="Zoek">
+  <select id="lv" aria-label="Niveau"><option value="">Alle niveaus</option><option value="1">Makkelijk</option><option value="2">Gemiddeld</option><option value="3">Moeilijk</option><option value="4">Expert</option></select>
+  <select id="st" aria-label="Status"><option value="open">Nog te controleren</option><option value="flag">Met aandachtspunten</option><option value="bad">Afgekeurd</option><option value="ok">Goedgekeurd</option><option value="">Alles</option></select>
+  <button class="pri" id="copy">Kopieer mijn controle</button>
+  <span class="msg" id="cm"></span>
+</div></div>
+<div class="in" id="outbox" hidden style="padding:16px 0">
+  <p style="margin:0 0 8px;font-weight:600">Automatisch kopiëren lukt hier niet. De tekst staat hieronder al geselecteerd: kopieer hem zelf (Ctrl+C, of op je telefoon lang drukken en "Kopieer"). Of download hem als bestand en stuur dat naar Claude.</p>
+  <textarea id="outtxt" readonly rows="8" style="width:100%;font:13px/1.4 monospace;padding:10px;border-radius:10px;border:1.5px solid #ccc;box-sizing:border-box"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="pri" id="dl">Download als bestand</button><button id="sel">Selecteer alles opnieuw</button></div>
+</div>
+<main id="list"><p class="empty">Laden…</p></main>
+
+<script>
+{
+const LV=["","Makkelijk","Gemiddeld","Moeilijk","Expert"];
+const POS={GK:"Keeper",DF:"Verdediger",MF:"Middenvelder",WI:"Vleugelspeler",FW:"Aanvaller",ST:"Spits"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let P=[],D={};
+try{D=JSON.parse(localStorage.getItem("stamped-review")||"{}")}catch{}
+const save=()=>{try{localStorage.setItem("stamped-review",JSON.stringify(D))}catch{}};
+const dec=id=>D[id]||(D[id]={});
+
+function card(p){
+  const d=D[p.id]||{},lvl=d.level||p.level,st=status(p),cls=st==="ok"?"ok":st==="bad"?"bad":"";
+  const nat=typeof p.nat==="string"?p.nat:(p.nat?.nl||"?");
+  const clubs=p.clubs.map(c=>typeof c==="string"?{club:c}:c);
+  return `<article class="p ${cls}" data-id="${esc(p.id)}">
+    <div><h2>${esc(p.name)}</h2>
+      <div class="meta">${esc(nat)} · ${POS[p.pos]||esc(p.pos)}${p.born?` · geboren ${p.born}`:""}${p.qid?` · <a href="https://www.wikidata.org/wiki/${esc(p.qid)}">Wikidata</a>`:""}${p.verified&&d.ok===undefined?` · <b class="auto">automatisch goedgekeurd</b>`:""}</div>
+      <ol class="clubs">${clubs.map(c=>`<li class="${c.loan?"loan":""}">${esc(c.club)}${c.from?` <small>${c.from}${c.to&&c.to!==c.from?"–"+c.to:c.to?"":"–"}</small>`:""}</li>`).join("")}</ol>
+      ${p.flags?.length?`<ul class="flags">${p.flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}
+      ${p.proposed_clubs?`<p class="prop"><b>Voorstel:</b> ${p.proposed_clubs.map(c=>esc(c.club||c)+(c.loan?" (huur)":"")).join(", ")}<br><small>Klopt = dit voorstel overnemen, Klopt niet = de huidige clubs houden.</small></p>`:""}
+    </div>
+    <div class="act">
+      <div class="row"><button class="y ${d.ok===true?"on":""}" data-a="y">Klopt</button><button class="n ${d.ok===false?"on":""}" data-a="n">Klopt niet</button></div>
+      <select data-a="lvl" aria-label="Niveau van ${esc(p.name)}">${[1,2,3,4].map(k=>`<option value="${k}" ${k===lvl?"selected":""}>${LV[k]}${k===p.level?"":" (aangepast)"}</option>`).join("")}</select>
+    </div>
+    <textarea data-a="note" placeholder="Wat klopt er niet? Bijv. ontbrekende club of verkeerde volgorde" aria-label="Opmerking bij ${esc(p.name)}">${esc(d.note||"")}</textarea>
+  </article>`;
+}
+function status(p){const d=D[p.id]||{};return d.ok===true?"ok":d.ok===false?"bad":p.verified?"ok":"open"}
+function stats(){
+  const ok=P.filter(p=>status(p)==="ok").length,bad=P.filter(p=>status(p)==="bad").length;
+  $("n-ok").textContent=ok;$("n-bad").textContent=bad;$("n-open").textContent=P.length-ok-bad;
+  $("bar").style.width=(P.length?(ok+bad)/P.length*100:0)+"%";
+}
+function render(){
+  const q=$("q").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),lv=$("lv").value,st=$("st").value;
+  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const rows=P.filter(p=>{const d=D[p.id]||{};
+    if(lv&&String(d.level||p.level)!==lv)return false;
+    if(st&&st!=="flag"&&status(p)!==st)return false;
+    if(st==="flag"&&!p.flags?.length)return false;
+    if(q&&!norm(p.name+" "+p.clubs.map(c=>c.club||c).join(" ")).includes(q))return false;
+    return true});
+  $("list").innerHTML=rows.length?rows.map(card).join(""):`<p class="empty">Geen spelers in deze selectie.</p>`;
+  stats();
+}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const id=b.closest(".p").dataset.id,d=dec(id),v=b.dataset.a==="y";
+  d.ok=d.ok===v?undefined:v;if(d.ok===undefined)delete d.ok;save();
+  const art=b.closest(".p"),s2=status(P.find(x=>x.id===id));art.className="p "+(s2==="open"?"":s2);
+  art.querySelectorAll(".act .row button").forEach(x=>x.classList.toggle("on",(x.dataset.a==="y")===d.ok&&d.ok!==undefined));
+  stats();
+});
+$("list").addEventListener("change",e=>{const t=e.target;if(t.dataset.a!=="lvl")return;const id=t.closest(".p").dataset.id,p=P.find(x=>x.id===id),d=dec(id);
+  const v=+t.value;if(v===p.level)delete d.level;else d.level=v;save()});
+$("list").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!=="note")return;const d=dec(t.closest(".p").dataset.id);d.note=t.value;if(!d.note)delete d.note;save()});
+["q","lv","st"].forEach(i=>$(i).addEventListener("input",render));
+const exportText=()=>{
+  // alleen keuzes die nog niet verwerkt zijn (verwerkte spelers staan als "manual" in de lijst)
+  const out=P.filter(p=>!p.manual&&D[p.id]&&Object.keys(D[p.id]).length).map(p=>{const d=D[p.id];return{id:p.id,ok:d.ok,level:d.level,note:d.note}});
+  return [out.length,"STAMPED-CONTROLE\n"+out.map(o=>JSON.stringify(o)).join("\n")];
+};
+const showBox=txt=>{const t=$("outtxt");$("outbox").hidden=false;t.value=txt;t.scrollIntoView({block:"center"});t.focus();t.select();return t};
+$("copy").onclick=async()=>{
+  const [n,txt]=exportText();
+  if(!n){$("cm").textContent="Er zijn geen nieuwe beoordelingen om te kopiëren; alles is al verwerkt.";return}
+  let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch{}
+  if(!ok){const t=showBox(txt);try{ok=document.execCommand("copy")}catch{}if(!ok)t.select()}
+  $("cm").textContent=ok?`${n} spelers gekopieerd. Plak het in de chat met Claude.`:`${n} spelers klaargezet hieronder. Kopieer of download ze.`;
+};
+$("sel").onclick=()=>{const t=$("outtxt");t.focus();t.select()};
+$("dl").onclick=()=>{const [n,txt]=exportText();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="stamped-controle.txt";document.body.appendChild(a);a.click();a.remove()};
+addEventListener("claude:export",e=>e.detail.setRows("#list",P.map(p=>({Speler:p.name,Niveau:LV[D[p.id]?.level||p.level],Clubs:p.clubs.map(c=>(c.club||c)+(c.loan?" (huur)":"")).join(", "),Status:{ok:"goed",bad:"fout",open:"open"}[status(p)],Opmerking:D[p.id]?.note||""}))));
+// De spelerslijst staat niet meer openbaar op de site: hij komt via de server, alleen voor beheerders.
+// We gebruiken de inlog van de app op dit domein (playstamped.eu).
+const SB="https://beddgzsvruynulkrpafc.supabase.co",KEYP="sb_publishable_loppb1Dz41b-gQNCm1yNkA_RdJDPJOm";
+const empty=t=>{$("list").innerHTML='<p class="empty">'+t+'</p>'};
+(async()=>{
+  let tok=null;try{tok=JSON.parse(localStorage.getItem("stamped-auth")||"null")?.access_token}catch{}
+  if(!tok)return empty('Log eerst in op <a href="/">playstamped.eu</a> met je beheerdersaccount (Profiel → Inloggen) en open deze pagina daarna opnieuw.');
+  const r=await fetch(SB+"/functions/v1/game",{method:"POST",headers:{apikey:KEYP,Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({op:"admin_review"})}).catch(()=>null);
+  if(!r)return empty("Geen verbinding met de server. Probeer het later opnieuw.");
+  if(r.status===401)return empty('Je inlog is verlopen. Open eerst <a href="/">playstamped.eu</a> (dan wordt hij vernieuwd) en kom hier terug.');
+  if(r.status===403)return empty("Dit account heeft geen toegang tot de controlepagina.");
+  if(!r.ok)return empty("Spelers konden niet worden geladen.");
+  P=(await r.json()).players;render();
+  // Cijfers: geteld op de server uit de gespeelde rondes, zonder tracking
+  const c=await fetch(SB+"/functions/v1/game",{method:"POST",headers:{apikey:KEYP,Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({op:"admin_stats"})}).then(x=>x.ok?x.json():null).catch(()=>null);
+  if(c){
+    const k=(n,t)=>`<div><b>${n}</b><span>${t}</span></div>`;
+    $("cijfers-body").innerHTML=`<div class="kpi">${k(c.spelers7,"spelers afgelopen 7 dagen")}${k(c.terugkerend7,"kwamen terug (2+ dagen)")}${k(c.accounts,"accounts")}${k(c.metLogin,"met e-mail of Google")}${k(c.herinneringen,"toestellen met herinnering")}</div>
+      <table class="dagen"><thead><tr><th>Dag</th><th>Spelers</th><th>Rondes</th><th>Paspoort</th><th>Tijdlijn</th><th>Landgenoten</th></tr></thead><tbody>
+      ${c.perDag.map(d=>`<tr><td>${d.dag}</td><td>${d.spelers}</td><td>${d.rondes}</td><td>${d.paspoort}</td><td>${d.tijdlijn}</td><td>${d.landgenoten}</td></tr>`).join("")}</tbody></table>`;
+    $("cijfers").hidden=false;
+  }
+})();
+}
+</script>
+</body>
+</html>
