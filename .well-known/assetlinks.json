@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.playstamped.app",
+      "sha256_cert_fingerprints": ["B9:FD:27:41:D5:42:AE:B3:4C:D3:F6:33:DD:F2:8C:F6:D7:A1:D3:81:72:75:F8:C8:9C:16:6F:AC:04:CF:BE:94"]
+    }
+  }
+]
