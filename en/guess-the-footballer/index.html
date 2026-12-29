@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the footballer from his clubs: daily football quiz | Stamped</title>
+<meta name="description" content="Guess the footballer from the club stamps in his passport: a daily football career path quiz, like a football Wordle. Every wrong guess adds a stamp. Free, four levels.">
+<link rel="canonical" href="https://playstamped.eu/en/guess-the-footballer/">
+<link rel="alternate" hreflang="nl" href="https://playstamped.eu/spelerspaspoort/">
+<link rel="alternate" hreflang="en" href="https://playstamped.eu/en/guess-the-footballer/">
+<link rel="alternate" hreflang="x-default" href="https://playstamped.eu/spelerspaspoort/">
+<link rel="preload" href="/fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#071a14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stamped">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Guess the footballer from his clubs: daily football quiz | Stamped">
+<meta property="og:description" content="Guess the footballer from the club stamps in his passport: a daily football career path quiz, like a football Wordle. Every wrong guess adds a stamp. Free, four levels.">
+<meta property="og:url" content="https://playstamped.eu/en/guess-the-footballer/">
+<meta property="og:image" content="https://playstamped.eu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Stamped: Player Passport", "url": "https://playstamped.eu/en/guess-the-footballer/", "description": "Guess the footballer from the club stamps in his passport: a daily football career path quiz, like a football Wordle. Every wrong guess adds a stamp. Free, four levels.", "genre": ["Quiz", "Football"], "inLanguage": ["nl", "en"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Grandstand Travel", "url": "https://www.grandstandtravel.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Player Passport free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The daily round and practice rounds are free, with no account and no ads."}}, {"@type": "Question", "name": "Which players are in it?", "acceptedAnswer": {"@type": "Answer", "text": "More than 950 players from every era, from Maradona and Cruyff to today's stars. The data comes from Wikipedia and Wikidata and is updated every month."}}, {"@type": "Question", "name": "Do I have to spell the name exactly?", "acceptedAnswer": {"@type": "Answer", "text": "No. A surname is enough and small typos count as correct."}}, {"@type": "Question", "name": "Can I play with friends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In a league you all play the same league round every day and see who comes out on top. Leagues are free to try for 14 days."}}]}</script>
+<style>
+@font-face{font-family:BS;src:url(/fonts/big-shoulders-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:IT;src:url(/fonts/inter-tight-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:IT;src:url(/fonts/inter-tight-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark}
+html{background:#071a14}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#14513a 0%,#0e3b2b 40%,#071a14 100%) fixed;color:#e9f1ea;font:17px/1.6 IT,system-ui,sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:20px}
+.brand{display:flex;align-items:center;gap:10px;color:#e9f1ea;text-decoration:none;font:900 26px/1 BS,sans-serif;letter-spacing:1px}
+.hr{display:flex;align-items:center;gap:14px}.lang{color:#e9f1ea;font-size:15px}
+.play{display:inline-block;background:#ffd23f;color:#071a14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
+h1{font:900 clamp(40px,8vw,64px)/.95 BS,sans-serif;text-transform:uppercase;margin:36px 0 14px}
+h2{font:900 26px/1.1 BS,sans-serif;text-transform:uppercase;margin:34px 0 10px}
+.lead{font-size:19px;color:#e9f1ea}
+.card{background:rgba(18,48,42,.85);border:1px solid rgba(233,241,234,.12);border-radius:20px;padding:20px 22px;margin:18px 0}
+ol{padding-left:22px}li{margin:6px 0}
+.stamps{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}
+.stamps span{font:900 22px/1 BS,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:10px 16px;border:3px solid;border-radius:12px}
+.stamps span:nth-child(4n+1){color:#7cc4ff;transform:rotate(-3deg)}.stamps span:nth-child(4n+2){color:#ffd23f;transform:rotate(2deg)}
+.stamps span:nth-child(4n+3){color:#3ddc84;transform:rotate(-2deg)}.stamps span:nth-child(4n){color:#ff6b5b;transform:rotate(3deg)}
+details{margin-top:6px}summary{cursor:pointer;color:#ffd23f;font-weight:700}
+.card ol details{margin:0}.card ol summary{color:#e9f1ea;font-weight:400}.card ol summary::marker{color:#ffd23f}.card ol details p{margin:4px 0 8px;color:#ffd23f}
+.cta{text-align:center;margin:30px 0}.cta .play{font-size:19px;padding:15px 30px}
+.faq h3{font-size:17px;margin:16px 0 4px}.faq p{margin:0}
+.modes{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.modes a{display:block;color:#e9f1ea;text-decoration:none;border:1px solid rgba(233,241,234,.2);border-radius:999px;padding:8px 14px}
+footer{padding:30px 20px 50px;font-size:14px;color:rgba(233,241,234,.7)}footer a{color:#ffd23f}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="">STAMPED</a><span class="hr"><a class="lang" href="https://playstamped.eu/spelerspaspoort/" hreflang="nl">Nederlands</a><a class="play" href="/?bron=seo-en-guess-the-footballer&taal=en">Play free</a></span></header>
+<main>
+<h1>Guess the footballer from his clubs</h1>
+<p class="lead">In the Player Passport you see the stamps of the clubs a player played for. Do you know who it is? The fewer stamps you need, the more points you score.</p>
+<div class="card">
+<h2>How to play Player Passport</h2>
+<ol><li>You see the first stamps from a footballer&#x27;s passport: the clubs he played for, in order.</li><li>Type the player&#x27;s name. A surname is enough and small typos are fine.</li><li>Wrong? Another stamp appears. You can also take a hint: his position or nationality.</li><li>Five players every day, in four levels from Easy to Expert.</li></ol>
+</div>
+<div class="card">
+<h2>Example: who is this player?</h2>
+<div class="stamps"><span>Malmö FF</span><span>Ajax</span><span>Juventus</span><span>Inter</span></div>
+<details><summary>Show the answer</summary><p>Zlatan Ibrahimović. After that he also played for Barcelona, AC Milan, Paris Saint-Germain and Manchester United, among others.</p></details>
+</div>
+<div class="cta"><a class="play" href="/?bron=seo-en-guess-the-footballer&taal=en">Play today's daily round</a></div>
+<h2>Stamped: four football rounds every day</h2>
+<p>Player Passport is one of the four daily rounds of Stamped, the football quiz at playstamped.eu. It&#x27;s free to play with no ads. With Stamped Plus you can also play in leagues with your friends.</p>
+<ul class="modes"><li><a href="/en/transfer-timeline/">Transfer Timeline</a></li><li><a href="/en/countrymen/">Countrymen</a></li><li><a href="/en/guess-the-lineup/">Guess the Line-up</a></li><li><a href="/en/football-quiz-questions/">Football quiz questions</a></li></ul>
+<div class="faq">
+<h2>Frequently asked questions</h2>
+<h3>Is the Player Passport free?</h3><p>Yes. The daily round and practice rounds are free, with no account and no ads.</p><h3>Which players are in it?</h3><p>More than 950 players from every era, from Maradona and Cruyff to today&#x27;s stars. The data comes from Wikipedia and Wikidata and is updated every month.</p><h3>Do I have to spell the name exactly?</h3><p>No. A surname is enough and small typos count as correct.</p><h3>Can I play with friends?</h3><p>Yes. In a league you all play the same league round every day and see who comes out on top. Leagues are free to try for 14 days.</p>
+</div>
+</main>
+<footer>
+<p>Stamped is an initiative by Grandstand Travel, Enschede, the Netherlands · info@grandstandtravel.com</p>
+<p><a href="/privacy/">Privacy</a> · <a href="/voorwaarden/">Terms</a> · <a href="/">playstamped.eu</a></p>
+</footer>
+</body>
+</html>

@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transfer-tijdlijn: zet de clubs van een voetballer op volgorde | Stamped</title>
+<title>Transfer quiz: zet de loopbaan van een voetballer op volgorde | Stamped</title>
 <meta name="description" content="Zet de clubs van een voetballer in de volgorde waarin hij er speelde. Hoe goed ken jij de transfers? Gratis dagelijkse voetbalquiz.">
 <link rel="canonical" href="https://playstamped.eu/transfer-tijdlijn/">
+<link rel="alternate" hreflang="nl" href="https://playstamped.eu/transfer-tijdlijn/">
+<link rel="alternate" hreflang="en" href="https://playstamped.eu/en/transfer-timeline/">
+<link rel="alternate" hreflang="x-default" href="https://playstamped.eu/transfer-tijdlijn/">
+<link rel="preload" href="/fonts/big-shoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#071a14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stamped">
-<meta property="og:title" content="Transfer-tijdlijn: zet de clubs van een voetballer op volgorde | Stamped">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Transfer quiz: zet de loopbaan van een voetballer op volgorde | Stamped">
 <meta property="og:description" content="Zet de clubs van een voetballer in de volgorde waarin hij er speelde. Hoe goed ken jij de transfers? Gratis dagelijkse voetbalquiz.">
 <meta property="og:url" content="https://playstamped.eu/transfer-tijdlijn/">
 <meta property="og:image" content="https://playstamped.eu/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Stamped: Transfer-tijdlijn", "url": "https://playstamped.eu/transfer-tijdlijn/", "description": "Zet de clubs van een voetballer in de volgorde waarin hij er speelde. Hoe goed ken jij de transfers? Gratis dagelijkse voetbalquiz.", "genre": ["Quiz", "Voetbal"], "inLanguage": ["nl", "en"], "gamePlatform": ["Web browser", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Grandstand Travel", "url": "https://www.grandstandtravel.com"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat als een speler twee keer bij dezelfde club speelde?", "acceptedAnswer": {"@type": "Answer", "text": "Dan zijn die twee periodes uitwisselbaar: het maakt niet uit welke je eerst legt."}}, {"@type": "Question", "name": "Hoe tellen de punten?", "acceptedAnswer": {"@type": "Answer", "text": "Je krijgt punten voor elke club op precies de goede plek, maal het niveau dat je kiest."}}, {"@type": "Question", "name": "Is de Transfer-tijdlijn gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, net als de andere dagrondes, zonder account en zonder advertenties."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wat als een speler twee keer bij dezelfde club speelde?", "acceptedAnswer": {"@type": "Answer", "text": "Dan zijn die twee periodes uitwisselbaar: het maakt niet uit welke je eerst legt."}}, {"@type": "Question", "name": "Hoe tellen de punten?", "acceptedAnswer": {"@type": "Answer", "text": "Je krijgt punten voor elke club op precies de goede plek. Alles goed geeft het maximum van 10 punten per speler."}}, {"@type": "Question", "name": "Is de Transfer-tijdlijn gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, net als de andere dagrondes, zonder account en zonder advertenties."}}]}</script>
 <style>
 @font-face{font-family:BS;src:url(/fonts/big-shoulders-900.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:IT;src:url(/fonts/inter-tight-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -28,6 +35,7 @@ body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#14513a 0%,#0e3b2b 4
 header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
 header{display:flex;align-items:center;justify-content:space-between;padding-top:20px}
 .brand{display:flex;align-items:center;gap:10px;color:#e9f1ea;text-decoration:none;font:900 26px/1 BS,sans-serif;letter-spacing:1px}
+.hr{display:flex;align-items:center;gap:14px}.lang{color:#e9f1ea;font-size:15px}
 .play{display:inline-block;background:#ffd23f;color:#071a14;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px}
 h1{font:900 clamp(40px,8vw,64px)/.95 BS,sans-serif;text-transform:uppercase;margin:36px 0 14px}
 h2{font:900 26px/1.1 BS,sans-serif;text-transform:uppercase;margin:34px 0 10px}
@@ -39,6 +47,7 @@ ol{padding-left:22px}li{margin:6px 0}
 .stamps span:nth-child(4n+1){color:#7cc4ff;transform:rotate(-3deg)}.stamps span:nth-child(4n+2){color:#ffd23f;transform:rotate(2deg)}
 .stamps span:nth-child(4n+3){color:#3ddc84;transform:rotate(-2deg)}.stamps span:nth-child(4n){color:#ff6b5b;transform:rotate(3deg)}
 details{margin-top:6px}summary{cursor:pointer;color:#ffd23f;font-weight:700}
+.card ol details{margin:0}.card ol summary{color:#e9f1ea;font-weight:400}.card ol summary::marker{color:#ffd23f}.card ol details p{margin:4px 0 8px;color:#ffd23f}
 .cta{text-align:center;margin:30px 0}.cta .play{font-size:19px;padding:15px 30px}
 .faq h3{font-size:17px;margin:16px 0 4px}.faq p{margin:0}
 .modes{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
@@ -47,31 +56,26 @@ footer{padding:30px 20px 50px;font-size:14px;color:rgba(233,241,234,.7)}footer a
 </style>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="">STAMPED</a><a class="play" href="/?bron=seo-transfer-tijdlijn">Speel gratis</a></header>
+<header><a class="brand" href="/"><img src="/logo.svg" width="34" height="34" alt="">STAMPED</a><span class="hr"><a class="lang" href="https://playstamped.eu/en/transfer-timeline/" hreflang="en">English</a><a class="play" href="/?bron=seo-transfer-tijdlijn">Speel gratis</a></span></header>
 <main>
 <h1>Zet de clubs van een voetballer in de goede volgorde</h1>
 <p class="lead">In de Transfer-tijdlijn krijg je de clubs van een speler door elkaar. Leg ze in de volgorde waarin hij er speelde, van zijn eerste tot zijn laatste club.</p>
-
 <div class="card">
 <h2>Zo speel je Transfer-tijdlijn</h2>
 <ol><li>Je ziet de clubs van een voetballer door elkaar.</li><li>Tik ze aan in de volgorde waarin hij er speelde, van eerste tot laatste.</li><li>Elke club op de goede plek levert punten op. Alles goed geeft het maximum.</li><li>In de dagronde heb je 60 seconden per speler.</li></ol>
 </div>
-
 <div class="card">
 <h2>Voorbeeld: in welke volgorde speelde Robin van Persie bij deze clubs?</h2>
 <div class="stamps"><span>Arsenal</span><span>Fenerbahçe</span><span>Feyenoord</span><span>Manchester United</span></div>
 <details><summary>Bekijk het antwoord</summary><p>Feyenoord, Arsenal, Manchester United, Fenerbahçe (en daarna nog een keer Feyenoord).</p></details>
 </div>
-
 <div class="cta"><a class="play" href="/?bron=seo-transfer-tijdlijn">Speel de dagronde van vandaag</a></div>
-
 <h2>Stamped: elke dag vier voetbalrondes</h2>
 <p>Transfer-tijdlijn is een van de vier dagelijkse rondes van Stamped, de voetbalquiz op playstamped.eu. Spelen is gratis en zonder advertenties. Met Stamped Plus speel je ook in poules met je vrienden.</p>
-<ul class="modes"><li><a href="/spelerspaspoort/">Spelerspaspoort</a></li><li><a href="/landgenoten/">Landgenoten</a></li><li><a href="/elftal-raden/">Elftal raden</a></li></ul>
-
+<ul class="modes"><li><a href="/spelerspaspoort/">Spelerspaspoort</a></li><li><a href="/landgenoten/">Landgenoten</a></li><li><a href="/elftal-raden/">Elftal raden</a></li><li><a href="/voetbalquiz-vragen/">Voetbalquiz-vragen</a></li></ul>
 <div class="faq">
 <h2>Veelgestelde vragen</h2>
-<h3>Wat als een speler twee keer bij dezelfde club speelde?</h3><p>Dan zijn die twee periodes uitwisselbaar: het maakt niet uit welke je eerst legt.</p><h3>Hoe tellen de punten?</h3><p>Je krijgt punten voor elke club op precies de goede plek, maal het niveau dat je kiest.</p><h3>Is de Transfer-tijdlijn gratis?</h3><p>Ja, net als de andere dagrondes, zonder account en zonder advertenties.</p>
+<h3>Wat als een speler twee keer bij dezelfde club speelde?</h3><p>Dan zijn die twee periodes uitwisselbaar: het maakt niet uit welke je eerst legt.</p><h3>Hoe tellen de punten?</h3><p>Je krijgt punten voor elke club op precies de goede plek. Alles goed geeft het maximum van 10 punten per speler.</p><h3>Is de Transfer-tijdlijn gratis?</h3><p>Ja, net als de andere dagrondes, zonder account en zonder advertenties.</p>
 </div>
 </main>
 <footer>
